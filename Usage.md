@@ -193,6 +193,137 @@ Run the complete BoldKit pipeline with all steps.
 
 ---
 
+### qc
+
+Filter a FASTA with quality rules and (optionally) require complete taxonomy ranks.
+
+```bash
+./boldkit/boldkit qc [flags]
+```
+
+#### Flags
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-input` | Input FASTA/FASTA.gz | Required |
+| `-output` | Output FASTA | Required |
+| `-taxdump-dir` | Taxdump directory with `nodes.dmp`, `names.dmp`, `taxid.map` | `bold-taxdump` |
+| `-taxid-map` | Override `taxid.map` path | (empty) |
+| `-require-ranks` | Comma-separated ranks required to keep a sequence | `kingdom,phylum,class,order,family,genus,species` |
+| `-min-length` | Minimum cleaned length (0 disables) | `0` |
+| `-max-length` | Maximum cleaned length (0 disables) | `0` |
+| `-max-n` | Maximum N count (-1 disables) | `-1` |
+| `-max-ambig` | Maximum IUPAC ambiguous count (-1 disables) | `-1` |
+| `-max-invalid` | Maximum invalid character count | `0` |
+| `-dedupe` | Drop duplicate sequences | `true` |
+| `-dedupe-ids` | Drop duplicate IDs | `true` |
+| `-progress` | Show progress bar (approximate) | `true` |
+| `-report` | Optional JSON report path | (empty) |
+
+Progress uses input byte size, so the percentage is an estimate (especially for `.gz` inputs).
+
+#### Example
+
+```bash
+./boldkit/boldkit qc \
+  -input ./marker_fastas/COI-5P.fasta.gz \
+  -output ./marker_fastas_qc/COI-5P.fasta \
+  -taxdump-dir ./bold-taxdump \
+  -min-length 200 \
+  -max-length 700 \
+  -max-n 0 \
+  -max-ambig 0
+```
+
+---
+
+### format
+
+Generate classifier-specific FASTA and mapping outputs from a FASTA + taxdump.
+
+```bash
+./boldkit/boldkit format [flags]
+```
+
+#### Flags
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-input` | Input FASTA/FASTA.gz | Required |
+| `-outdir` | Output directory | `formatted` |
+| `-classifier` | Comma-separated classifiers | `blast,kraken2,sintax` |
+| `-require-ranks` | Comma-separated ranks required to keep a sequence | `kingdom,phylum,class,order,family,genus,species` |
+| `-taxdump-dir` | Taxdump directory with `nodes.dmp`, `names.dmp`, `taxid.map` | `bold-taxdump` |
+| `-taxid-map` | Override `taxid.map` path | (empty) |
+| `-progress` | Show progress bar (approximate) | `true` |
+| `-report` | Optional JSON report path | (empty) |
+
+Progress uses input byte size, so the percentage is an estimate (especially for `.gz` inputs).
+
+Supported classifiers:
+- `blast` (outputs `blast.fasta`, `blast_seqid2taxid.map`)
+- `kraken2` (outputs `kraken2.fasta` with `kraken:taxid` headers)
+- `sintax` (outputs `sintax.fasta` with `tax=` headers)
+- `rdp` (outputs `rdp_seqs.fasta`, `rdp_lineage.tsv`)
+- `idtaxa` (outputs `idtaxa_seqs.fasta`, `idtaxa_lineage.tsv`)
+- `protax` (outputs `protax_seqs.fasta`, `protax_seqid2tax.tsv`)
+- `dnasketch` (outputs `dnasketch.fasta` with `tax=` headers)
+
+#### Example
+
+```bash
+./boldkit/boldkit format \
+  -input ./marker_fastas_qc/COI-5P.fasta \
+  -outdir ./classifier_inputs \
+  -classifier blast
+```
+
+---
+
+### classify
+
+Run QC + classifier formatting as a single pipeline.
+
+```bash
+./boldkit/boldkit classify [flags]
+```
+
+#### Flags
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-input` | Input FASTA/FASTA.gz | Required |
+| `-outdir` | Output directory | `classifier_outputs` |
+| `-classifier` | Comma-separated classifiers | `blast` |
+| `-taxdump-dir` | Taxdump directory | `bold-taxdump` |
+| `-taxid-map` | Override `taxid.map` path | (empty) |
+| `-require-ranks` | Ranks required to keep sequences | `kingdom,phylum,class,order,family,genus,species` |
+| `-qc-min-length` | QC minimum length | `200` |
+| `-qc-max-length` | QC maximum length | `700` |
+| `-qc-max-n` | QC maximum N count | `0` |
+| `-qc-max-ambig` | QC maximum IUPAC ambiguous count | `0` |
+| `-qc-max-invalid` | QC maximum invalid count | `0` |
+| `-qc-dedupe` | QC drop duplicate sequences | `true` |
+| `-qc-dedupe-ids` | QC drop duplicate IDs | `true` |
+| `-qc-progress` | Show QC progress bar (approximate) | `true` |
+| `-format-progress` | Show format progress bar (approximate) | `true` |
+| `-qc-only` | Run QC only | `false` |
+| `-compress` | Compress classifier output dirs | `false` |
+| `-force` | Overwrite existing archives | `false` |
+
+Progress uses input byte size, so the percentage is an estimate (especially for `.gz` inputs).
+
+#### Example
+
+```bash
+./boldkit/boldkit classify \
+  -input ./marker_fastas/COI-5P.fasta.gz \
+  -outdir ./classifier_outputs \
+  -compress
+```
+
+---
+
 ### package
 
 Package generated files into release archives.
@@ -339,6 +470,24 @@ taxonkit create-taxdump -i taxonkit_input.tsv -O bold-taxdump
   -marker-dir ./marker_fastas \
   -releases-dir ./releases \
   -snapshot-id "custom-2025"
+```
+
+### Workflow 5: Classifier Pipeline Script
+
+Use the bash wrapper to run QC + classifier formatting on COI-5P.
+
+```bash
+# Defaults: blast only, QC min 200 max 700, no ambig, dedupe
+./scripts/07_classifier_pipeline.sh \
+  ./marker_fastas/COI-5P.fasta.gz \
+  ./classifier_outputs \
+  ./bold-taxdump
+
+# Enable output compression
+COMPRESS_OUTPUT=true ./scripts/07_classifier_pipeline.sh \
+  ./marker_fastas/COI-5P.fasta.gz \
+  ./classifier_outputs \
+  ./bold-taxdump
 ```
 
 ## Performance Tips

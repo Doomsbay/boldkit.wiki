@@ -47,6 +47,17 @@ sudo mv boldkit /usr/local/bin/
 # Windows: move boldkit.exe somewhere on PATH (eg. system32)
 ```
 
+## Build from Source (Go)
+
+```bash
+go build -o boldkit ./boldkit
+```
+
+Optional: install into your PATH.
+```bash
+go install ./boldkit
+```
+
 ## TaxonKit
 
 TaxonKit download and installation links:

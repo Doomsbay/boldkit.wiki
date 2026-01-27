@@ -21,6 +21,7 @@ Build NCBI-style taxonomy databases and marker-specific FASTA reference sets fro
 - **Taxonomy extraction**: Converts BOLD TSV snapshots into NCBI-style taxdump files (`nodes.dmp`, `names.dmp`, `taxid.map`).
 - **Marker FASTAs**: Builds compressed marker FASTA files for COI-5P, ITS, 16S, and more.
 - **Two workflows**: Run the bash pipeline for simplicity or the Go CLI for speed.
+- **QC + classifier formatting**: Filter FASTAs and generate classifier-ready inputs.
 - **Release-ready output**: Packages artifacts with manifests and checksums.
 - **Snapshot friendly**: Process any BOLD release for longitudinal comparisons.
 

@@ -21,6 +21,21 @@ boldkit pipeline -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv
 
 ```
 
+## Option 3: Classifier Pipeline (QC + Format)
+
+QC a COI-5P marker FASTA and generate classifier-ready outputs (default: BLAST).
+
+```bash
+boldkit classify \
+  -input ./marker_fastas/COI-5P.fasta.gz \
+  -outdir ./classifier_outputs
+```
+
+Defaults:
+- QC min length 200, max length 700, no ambiguous bases, dedupe on
+- Per-classifier output directories
+- Default classifier is BLAST (override with `-classifier`)
+
 ## Outputs:
 
 - `bold-taxdump/` (taxdump files)
