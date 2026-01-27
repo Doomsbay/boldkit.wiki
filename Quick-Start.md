@@ -35,6 +35,7 @@ Defaults:
 - QC min length 200, max length 700, no ambiguous bases, dedupe on
 - Per-classifier output directories
 - Default classifier is BLAST (override with `-classifier`)
+- Use `-markers` with `-marker-dir` to select specific markers
 
 ## Outputs:
 

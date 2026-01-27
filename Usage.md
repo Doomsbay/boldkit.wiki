@@ -295,6 +295,8 @@ Run QC + classifier formatting as a single pipeline.
 | `-input` | Input FASTA/FASTA.gz | Required |
 | `-outdir` | Output directory | `classifier_outputs` |
 | `-classifier` | Comma-separated classifiers | `blast` |
+| `-marker-dir` | Marker FASTA directory (used when `-input` is empty) | `marker_fastas` |
+| `-markers` | Comma-separated markers to process (used when `-input` is empty) | `COI-5P` |
 | `-taxdump-dir` | Taxdump directory | `bold-taxdump` |
 | `-taxid-map` | Override `taxid.map` path | (empty) |
 | `-require-ranks` | Ranks required to keep sequences | `kingdom,phylum,class,order,family,genus,species` |
@@ -320,6 +322,15 @@ Progress uses input byte size, so the percentage is an estimate (especially for 
   -input ./marker_fastas/COI-5P.fasta.gz \
   -outdir ./classifier_outputs \
   -compress
+```
+
+Process multiple markers from a directory:
+
+```bash
+./boldkit/boldkit classify \
+  -marker-dir ./marker_fastas \
+  -markers COI-5P,ITS \
+  -outdir ./classifier_outputs
 ```
 
 ---
