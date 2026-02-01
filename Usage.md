@@ -267,7 +267,6 @@ Supported classifiers:
 - `rdp` (outputs `rdp_seqs.fasta`, `rdp_lineage.tsv`)
 - `idtaxa` (outputs `idtaxa_seqs.fasta`, `idtaxa_lineage.tsv`)
 - `protax` (outputs `protax_seqs.fasta`, `protax_seqid2tax.tsv`)
-- `dnasketch` (outputs `dnasketch.fasta` with `tax=` headers)
 
 #### Example
 
