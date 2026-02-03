@@ -7,6 +7,7 @@ Quick links: [Download](Download) | [Quick Start](Quick-Start) | [Examples](Exam
 - [Overview](#overview)
 - [Bash Pipeline](#bash-pipeline)
 - [Go CLI Commands](#go-cli-commands)
+- [split](#split)
 - [Step-by-Step Manual Execution](#step-by-step-manual-execution)
 - [Common Workflows](#common-workflows)
 - [Performance Tips](#performance-tips)
@@ -266,7 +267,7 @@ Supported classifiers:
 - `sintax` (outputs `sintax.fasta` with `tax=` headers)
 - `rdp` (outputs `rdp_seqs.fasta`, `rdp_lineage.tsv`)
 - `idtaxa` (outputs `idtaxa_seqs.fasta`, `idtaxa_lineage.tsv`)
-- `protax` (outputs `protax_seqs.fasta`, `protax_seqid2tax.tsv`)
+- `protax` (legacy output path: `protax_seqs.fasta`, `protax_seqid2tax.tsv`; currently under review while evaluating PROTAX-GPU)
 
 #### Example
 
@@ -331,6 +332,68 @@ Process multiple markers from a directory:
   -markers COI-5P,ITS \
   -outdir ./classifier_outputs
 ```
+
+---
+
+### split
+
+Run the open/closed-world library workflow in one command:
+1) QC input FASTA
+2) assign closed/open/heldout/pretrain splits
+3) prune taxdump to `seen_train`
+4) format classifier libraries from pruned taxonomy
+
+```bash
+./boldkit/boldkit split [flags]
+```
+
+#### Flags
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-input` | Input FASTA/FASTA.gz | (empty; use marker mode) |
+| `-outdir` | Output directory | `libraries` |
+| `-marker-dir` | Marker FASTA directory (used when `-input` is empty) | `marker_fastas` |
+| `-markers` | Comma-separated markers to process | `COI-5P` |
+| `-classifier` | Comma-separated format targets | `blast,kraken2,sintax` |
+| `-taxdump-dir` | Taxdump directory | `bold-taxdump` |
+| `-taxid-map` | Override taxid map path | (empty) |
+| `-taxonkit-input` | Taxonomy label TSV | `taxonkit_input.tsv` |
+| `-require-ranks` | Required ranks for QC and formatting | `kingdom,phylum,class,order,family,genus,species` |
+| `-run-qc` | Run QC before split | `true` |
+| `-qc-min-length` | QC minimum length | `200` |
+| `-qc-max-length` | QC maximum length | `700` |
+| `-qc-max-n` | QC maximum N count | `0` |
+| `-qc-max-ambig` | QC maximum IUPAC ambiguous count | `0` |
+| `-qc-max-invalid` | QC maximum invalid count | `0` |
+| `-qc-dedupe` | QC drop duplicate sequences | `true` |
+| `-qc-dedupe-ids` | QC drop duplicate IDs | `true` |
+| `-qc-progress` | Show QC progress bar | `true` |
+| `-format-progress` | Show format progress bar | `true` |
+
+#### Output layout
+
+For each marker, outputs are written to `libraries/<marker>/`:
+- `seen_train.fasta`, `seen_val.fasta`, `seen_test.fasta`
+- `test_unseen.fasta`, `val_unseen.fasta`, `keys_unseen.fasta`
+- `other_heldout.fasta`, `pretrain.fasta`
+- `taxdump_pruned/{nodes.dmp,names.dmp,taxid.map}`
+- `formatted/*` (classifier reference libraries)
+- `split_report.json`
+
+#### Example (single marker)
+
+```bash
+./boldkit/boldkit split \
+  -marker-dir ./marker_fastas \
+  -markers COI-5P \
+  -outdir ./libraries \
+  -taxdump-dir ./bold-taxdump \
+  -taxonkit-input ./taxonkit_input.tsv \
+  -classifier blast,kraken2,sintax,rdp,idtaxa
+```
+
+> PROTAX note: PROTAX support is currently under review while evaluating PROTAX-GPU and discussing library build/intake requirements with the maintainer.
 
 ---
 
@@ -454,7 +517,29 @@ For a full release with archives and checksums:
   -package
 ```
 
-### Workflow 4: Custom Pipeline
+### Workflow 4: Full Pipeline + Split Libraries
+
+Use this when you want benchmark-ready libraries after base precompute:
+
+```bash
+# 1) Build taxonkit_input + taxdump + marker FASTAs
+./boldkit/boldkit pipeline \
+  -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv \
+  -taxonkit-output ./taxonkit_input.tsv \
+  -taxdump-dir ./bold-taxdump \
+  -marker-dir ./marker_fastas
+
+# 2) Build open/closed-world libraries from marker FASTAs
+./boldkit/boldkit split \
+  -marker-dir ./marker_fastas \
+  -markers COI-5P \
+  -outdir ./libraries \
+  -taxdump-dir ./bold-taxdump \
+  -taxonkit-input ./taxonkit_input.tsv \
+  -classifier blast,kraken2,sintax,rdp,idtaxa
+```
+
+### Workflow 5: Custom Pipeline
 
 Combine individual commands for a custom workflow:
 
@@ -482,7 +567,7 @@ taxonkit create-taxdump -i taxonkit_input.tsv -O bold-taxdump
   -snapshot-id "custom-2025"
 ```
 
-### Workflow 5: Classifier Pipeline Script
+### Workflow 6: Classifier Pipeline Script
 
 Use the bash wrapper to run QC + classifier formatting on COI-5P.
 
