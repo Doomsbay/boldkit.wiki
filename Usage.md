@@ -1,6 +1,6 @@
 # Usage
 
-Quick links: [Download](Download) | [Quick Start](Quick-Start) | [Examples](Examples)
+Quick links: [Download](Download) | [Quick Start](Quick-Start) | [Examples](Examples) | [Splits + BIOSCAN-5M](Splits-and-BIOSCAN-5M)
 
 ## Table of Contents
 
@@ -8,6 +8,7 @@ Quick links: [Download](Download) | [Quick Start](Quick-Start) | [Examples](Exam
 - [Bash Pipeline](#bash-pipeline)
 - [Go CLI Commands](#go-cli-commands)
 - [split](#split)
+- [Splits + BIOSCAN-5M](Splits-and-BIOSCAN-5M)
 - [Step-by-Step Manual Execution](#step-by-step-manual-execution)
 - [Common Workflows](#common-workflows)
 - [Performance Tips](#performance-tips)
@@ -90,6 +91,9 @@ Extract taxonomy information from BOLD TSV and create input for TaxonKit.
 |------|-------------|---------|
 | `-input` | Input BOLD TSV file | Required |
 | `-output` | Output taxonomy TSV file | `taxonkit_input.tsv` |
+| `-curate-protocol` | Extraction curation profile (`none`, `bioscan-5m`) | `none` |
+| `-curate-report` | Optional curation JSON report path (BIOSCAN mode) | (empty) |
+| `-curate-audit` | Optional curation audit TSV path (BIOSCAN mode) | (empty) |
 | `-progress` | Show progress bar | `true` |
 
 #### Example
@@ -98,21 +102,38 @@ Extract taxonomy information from BOLD TSV and create input for TaxonKit.
 ./boldkit/boldkit extract \
   -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv \
   -output ./taxonkit_input.tsv
+
+# With BIOSCAN curation + trace outputs
+./boldkit/boldkit extract \
+  -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv \
+  -output ./taxonkit_input.tsv \
+  -curate-protocol bioscan-5m \
+  -curate-report ./extract_curation_report.json \
+  -curate-audit ./extract_curation_audit.tsv
 ```
 
 #### Output Format
 
 The output is a TSV file with columns:
-- Process ID
-- BIN
-- Phylum
-- Class
-- Order
-- Family
-- Subfamily
-- Tribe
-- Genus
-- Species
+- `kingdom`
+- `phylum`
+- `class`
+- `order`
+- `family`
+- `subfamily`
+- `tribe`
+- `genus`
+- `species`
+- `processid`
+
+When `-curate-protocol bioscan-5m` is used:
+- Placeholder labels are normalized to empty.
+- Subfamily gaps are filled for `family+tribe` rows.
+- Genus/species consistency is enforced.
+- Open/empty species become BIN-based provisional labels (`Genus sp. BIN`).
+- BIN canonical species are reused only for non-conflicted BINs.
+- `PROCESSID` is not used as a species suffix fallback.
+- Optional report/audit files can be emitted with `-curate-report` and `-curate-audit`.
 
 ---
 
@@ -171,6 +192,9 @@ Run the complete BoldKit pipeline with all steps.
 | `-package` | Create release archives | `false` |
 | `-skip-manifest` | Skip manifest.json generation | `false` |
 | `-skip-checksums` | Skip SHA256SUMS.txt generation | `false` |
+| `-extract-curate-protocol` | Extraction curation profile (`none`, `bioscan-5m`) | `none` |
+| `-extract-curate-report` | Optional extraction curation JSON report path | (empty) |
+| `-extract-curate-audit` | Optional extraction curation audit TSV path | (empty) |
 
 #### Example: Full Pipeline with Packaging
 
@@ -380,6 +404,8 @@ For each marker, outputs are written to `libraries/<marker>/`:
 - `taxdump_pruned/{nodes.dmp,names.dmp,taxid.map}`
 - `formatted/*` (classifier reference libraries)
 - `split_report.json`
+
+Detailed split logic and BIOSCAN extraction curation workflow: [Splits + BIOSCAN-5M](Splits-and-BIOSCAN-5M).
 
 #### Example (single marker)
 

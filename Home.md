@@ -30,6 +30,7 @@ Build NCBI-style taxonomy databases and marker-specific FASTA reference sets fro
 - [Download and install](Download)
 - [Quick Start](Quick-Start)
 - [Usage (shell + Go)](Usage)
+- [Splits + BIOSCAN-5M](Splits-and-BIOSCAN-5M)
 
 ## Release Tags
 
@@ -58,5 +59,6 @@ MIT License. See https://github.com/Doomsbay/boldkit/blob/main/LICENSE.
 - [Download](Download)
 - [Quick Start](Quick-Start)
 - [Usage](Usage)
+- [Splits + BIOSCAN-5M](Splits-and-BIOSCAN-5M)
 - [Examples](Examples)
 - [FAQ](FAQ)
