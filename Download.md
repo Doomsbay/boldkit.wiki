@@ -5,26 +5,55 @@
 
 ## Current Release
 
-- Current version: v0.2.0
-- Changelog notes: https://github.com/Doomsbay/boldkit/releases/tag/v0.2.0
+- Current version: v0.4.2
+- Changelog notes: https://github.com/Doomsbay/boldkit/releases/tag/v0.4.2
 - Release history: https://github.com/Doomsbay/boldkit/releases
 
 ## Go CLI Binaries
 
-Each archive contains only the executable. After extracting, place `boldkit`
-(or `boldkit.exe` on Windows) somewhere in your `PATH`.
+Each archive contains a single `boldkit` executable (or `boldkit.exe` on Windows).
 
-| Platform | File | Link |
-|----------|------|------|
-| Linux x86_64 | `boldkit_v0.1.0_linux_amd64.tar.gz` | https://github.com/Doomsbay/boldkit/releases/download/v0.2.0/boldkit_v0.2.0_linux_amd64.tar.gz |
-| Linux arm64 | `boldkit_v0.1.0_linux_arm64.tar.gz` | https://github.com/Doomsbay/boldkit/releases/download/v0.2.0/boldkit_v0.2.0_linux_arm64.tar.gz |
-| macOS Intel | `boldkit_v0.1.0_macos_amd64.tar.gz` | https://github.com/Doomsbay/boldkit/releases/download/v0.2.0/boldkit_v0.2.0_macos_amd64.tar.gz |
-| macOS Apple Silicon | `boldkit_v0.2.0_macos_arm64.tar.gz` | https://github.com/Doomsbay/boldkit/releases/download/v0.2.0/boldkit_v0.2.0_macos_arm64.tar.gz |
-| Windows 64-bit | `boldkit_v0.1.0_windows_amd64.tar.gz` | https://github.com/Doomsbay/boldkit/releases/download/v0.2.0/boldkit_v0.2.0_windows_amd64.tar.gz |
+| Platform | File |
+|----------|------|
+| Linux x86_64 | [`boldkit_v0.4.2_linux_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_linux_amd64.tar.gz) |
+| Linux arm64 | [`boldkit_v0.4.2_linux_arm64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_linux_arm64.tar.gz) |
+| macOS Intel | [`boldkit_v0.4.2_macos_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_macos_amd64.tar.gz) |
+| macOS Apple Silicon | [`boldkit_v0.4.2_macos_arm64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_macos_arm64.tar.gz) |
+| Windows 64-bit | [`boldkit_v0.4.2_windows_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_windows_amd64.tar.gz) |
+
+## Install Prebuilt Binary
+
+```bash
+# Download and extract (Linux/macOS)
+tar -xzf boldkit_v0.4.2_<os>_<arch>.tar.gz
+
+# Move into PATH
+sudo mv boldkit /usr/local/bin/
+
+# Verify
+boldkit version
+```
+
+Windows: move `boldkit.exe` somewhere on your PATH.
+
+## Build from Source
+
+```bash
+git clone https://github.com/Doomsbay/boldkit.git
+cd boldkit
+
+# Option A: build to dist/boldkit
+make build
+dist/boldkit version
+
+# Option B: install directly to $GOPATH/bin
+make install
+boldkit version
+```
 
 ## Install with Git Clone (Shell Pipeline)
 
-Use this if you want the bash pipeline and scripts:
+Use this if you only need the bash pipeline and scripts (no Go required):
 
 ```bash
 git clone https://github.com/Doomsbay/boldkit.git
@@ -33,37 +62,12 @@ chmod +x boldkit.sh
 ./boldkit.sh --help
 ```
 
-## Install the Go Executable (Prebuilt)
-
-```bash
-# Extract the archive
-# Linux/macOS/Windows (PowerShell tar)
-tar -xzf boldkit_v0.1.0_<os>_<arch>.tar.gz
-
-# Move into PATH (Linux/macOS)
-chmod +x boldkit
-sudo mv boldkit /usr/local/bin/
-
-# Windows: move boldkit.exe somewhere on PATH (eg. system32)
-```
-
-## Build from Source (Go)
-
-```bash
-go build -o boldkit ./boldkit
-```
-
-Optional: install into your PATH.
-```bash
-go install ./boldkit
-```
-
 ## TaxonKit
 
-TaxonKit download and installation links:
+TaxonKit is required for taxdump generation:
 
-- Installation link: https://github.com/shenwei356/taxonkit#installation
-- Download page: https://github.com/shenwei356/taxonkit/releases
+- Installation: https://github.com/shenwei356/taxonkit#installation
+- Downloads: https://github.com/shenwei356/taxonkit/releases
 
 ## Links
 
