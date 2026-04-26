@@ -39,6 +39,8 @@ You can also run each script individually for custom workflows.
 ./boldkit.sh --input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv
 ```
 
+> **Note**: The bash pipeline only supports TSV input. For Parquet files, use the Go CLI commands below.
+
 ### With Packaging
 
 ```bash
@@ -79,7 +81,7 @@ The Go CLI provides individual commands for flexibility and better performance.
 
 ### extract
 
-Extract taxonomy information from BOLD TSV and create input for TaxonKit.
+Extract taxonomy information from BOLD data (TSV or Parquet) and create input for TaxonKit.
 
 ```bash
 ./boldkit/boldkit extract [flags]
@@ -89,7 +91,7 @@ Extract taxonomy information from BOLD TSV and create input for TaxonKit.
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `-input` | Input BOLD TSV file | Required |
+| `-input` | Input BOLD file (TSV, TSV.GZ, or Parquet) | Required |
 | `-output` | Output taxonomy TSV file | `taxonkit_input.tsv` |
 | `-curate-protocol` | Extraction curation profile (`none`, `bioscan-5m`) | `none` |
 | `-curate-report` | Optional curation JSON report path (BIOSCAN mode) | (empty) |
@@ -99,8 +101,14 @@ Extract taxonomy information from BOLD TSV and create input for TaxonKit.
 #### Example
 
 ```bash
+# With TSV input
 ./boldkit/boldkit extract \
   -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv \
+  -output ./taxonkit_input.tsv
+
+# With Parquet input (auto-detected)
+./boldkit/boldkit extract \
+  -input ./BOLD_Public.27-Mar-2026.parquet \
   -output ./taxonkit_input.tsv
 
 # With BIOSCAN curation + trace outputs
@@ -139,7 +147,7 @@ When `-curate-protocol bioscan-5m` is used:
 
 ### markers
 
-Build marker-specific FASTA files from BOLD TSV.
+Build marker-specific FASTA files from BOLD data (TSV or Parquet).
 
 ```bash
 ./boldkit/boldkit markers [flags]
@@ -149,7 +157,7 @@ Build marker-specific FASTA files from BOLD TSV.
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `-input` | Input BOLD TSV file | Required |
+| `-input` | Input BOLD file (TSV, TSV.GZ, or Parquet) | Required |
 | `-outdir` | Output directory for marker FASTAs | `marker_fastas` |
 | `-workers` | Number of parallel workers | `8` |
 | `-gzip` | Compress output files with gzip | `true` |
@@ -157,11 +165,18 @@ Build marker-specific FASTA files from BOLD TSV.
 #### Example
 
 ```bash
+# With TSV input
 ./boldkit/boldkit markers \
   -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv \
   -outdir ./marker_fastas \
   -workers 16 \
   -gzip
+
+# With Parquet input (auto-detected)
+./boldkit/boldkit markers \
+  -input ./BOLD_Public.27-Mar-2026.parquet \
+  -outdir ./marker_fastas \
+  -workers 16
 ```
 
 #### Supported Markers
@@ -185,7 +200,7 @@ Run the complete BoldKit pipeline with all steps.
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `-input` | Input BOLD TSV file | Required |
+| `-input` | Input BOLD file (TSV, TSV.GZ, or Parquet) | Required |
 | `-taxdump-dir` | Taxdump output directory | `bold-taxdump` |
 | `-marker-dir` | Marker FASTA output directory | `marker_fastas` |
 | `-releases-dir` | Release artifacts directory | `releases` |
@@ -199,8 +214,17 @@ Run the complete BoldKit pipeline with all steps.
 #### Example: Full Pipeline with Packaging
 
 ```bash
+# With TSV input
 ./boldkit/boldkit pipeline \
   -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv \
+  -taxdump-dir ./bold-taxdump \
+  -marker-dir ./marker_fastas \
+  -releases-dir ./releases \
+  -package
+
+# With Parquet input (auto-detected, faster)
+./boldkit/boldkit pipeline \
+  -input ./BOLD_Public.27-Mar-2026.parquet \
   -taxdump-dir ./bold-taxdump \
   -marker-dir ./marker_fastas \
   -releases-dir ./releases \

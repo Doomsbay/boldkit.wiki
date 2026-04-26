@@ -5,8 +5,8 @@
 
 ## Current Release
 
-- Current version: v0.4.2
-- Changelog notes: https://github.com/Doomsbay/boldkit/releases/tag/v0.4.2
+- Current version: v0.5.0
+- Changelog notes: https://github.com/Doomsbay/boldkit/releases/tag/v0.5.0
 - Release history: https://github.com/Doomsbay/boldkit/releases
 
 ## Go CLI Binaries
@@ -15,17 +15,17 @@ Each archive contains a single `boldkit` executable (or `boldkit.exe` on Windows
 
 | Platform | File |
 |----------|------|
-| Linux x86_64 | [`boldkit_v0.4.2_linux_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_linux_amd64.tar.gz) |
-| Linux arm64 | [`boldkit_v0.4.2_linux_arm64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_linux_arm64.tar.gz) |
-| macOS Intel | [`boldkit_v0.4.2_macos_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_macos_amd64.tar.gz) |
-| macOS Apple Silicon | [`boldkit_v0.4.2_macos_arm64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_macos_arm64.tar.gz) |
-| Windows 64-bit | [`boldkit_v0.4.2_windows_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.4.2/boldkit_v0.4.2_windows_amd64.tar.gz) |
+| Linux x86_64 | [`boldkit_v0.5.0_linux_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.5.0/boldkit_v0.5.0_linux_amd64.tar.gz) |
+| Linux arm64 | [`boldkit_v0.5.0_linux_arm64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.5.0/boldkit_v0.5.0_linux_arm64.tar.gz) |
+| macOS Intel | [`boldkit_v0.5.0_macos_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.5.0/boldkit_v0.5.0_macos_amd64.tar.gz) |
+| macOS Apple Silicon | [`boldkit_v0.5.0_macos_arm64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.5.0/boldkit_v0.5.0_macos_arm64.tar.gz) |
+| Windows 64-bit | [`boldkit_v0.5.0_windows_amd64.tar.gz`](https://github.com/Doomsbay/boldkit/releases/download/v0.5.0/boldkit_v0.5.0_windows_amd64.tar.gz) |
 
 ## Install Prebuilt Binary
 
 ```bash
 # Download and extract (Linux/macOS)
-tar -xzf boldkit_v0.4.2_<os>_<arch>.tar.gz
+tar -xzf boldkit_v0.5.0_<os>_<arch>.tar.gz
 
 # Move into PATH
 sudo mv boldkit /usr/local/bin/

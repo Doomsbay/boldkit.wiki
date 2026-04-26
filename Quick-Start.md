@@ -1,7 +1,7 @@
 # Quick Start
 
-Start here after you have a BOLD TSV file and TaxonKit installed. If you still
-need the tools, go to [Download](Download).
+Start here after you have a BOLD data file (TSV or Parquet) and TaxonKit
+installed. If you still need the tools, go to [Download](Download).
 
 ## Option 1: Shell Pipeline (boldkit.sh)
 
@@ -11,14 +11,18 @@ This builds the taxdump and marker FASTAs in one command:
 ./boldkit.sh --input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv
 ```
 
+> **Note**: The shell pipeline only supports TSV input. For Parquet files, use the Go CLI below.
+
 ## Option 2: Go CLI (boldkit)
 
-This produces the same outputs using the Go binary:
+This produces the same outputs using the Go binary. Works with both TSV and Parquet:
 
 ```bash
-# One-liner pipeline
+# With TSV input
 boldkit pipeline -input ./BOLD_Public.26-Sep-2025/BOLD_Public.26-Sep-2025.tsv
 
+# With Parquet input (auto-detected)
+boldkit pipeline -input ./BOLD_Public.27-Mar-2026.parquet
 ```
 
 ## Option 3: Classifier Pipeline (QC + Format)
